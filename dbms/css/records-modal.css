@@ -1,0 +1,537 @@
+/* ============================================================
+   BARANGAY MANAGEMENT SYSTEM
+   RECORD FORMS AND DIALOGS
+   Used by the Certificates, Documents and Non-Residents pages.
+
+   It follows the existing blue / white theme (same colours,
+   field sizes and buttons as the Add Resident form).
+   Every class starts with "bms-" so it cannot change other pages.
+   ============================================================ */
+
+
+/* ---------- Message banners ---------- */
+
+.bms-alert {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    border: 1px solid;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.bms-alert.success {
+    color: #166534;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.bms-alert.error {
+    color: #991b1b;
+    background: #fef2f2;
+    border-color: #fecaca;
+}
+
+.bms-alert ul {
+    margin: 6px 0 0 18px;
+    font-weight: 500;
+}
+
+.bms-alert-close {
+    flex-shrink: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: .7;
+}
+
+.bms-alert-close:hover {
+    opacity: 1;
+}
+
+.bms-alert.in-modal {
+    margin: 0 0 18px;
+}
+
+
+/* ---------- Extra status look (only used if a record is rejected) ---------- */
+
+.status-badge.rejected {
+    color: #dc2626;
+    background: #fef2f2;
+}
+
+
+/* ---------- Dialog ---------- */
+
+body.bms-modal-open {
+    overflow: hidden;
+}
+
+.bms-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 29, 67, .45);
+}
+
+.bms-modal-overlay[hidden] {
+    display: none;
+}
+
+.bms-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: white;
+    color: var(--text-dark);
+    box-shadow: 0 24px 60px rgba(15, 39, 72, .28);
+}
+
+.bms-modal.small {
+    max-width: 480px;
+}
+
+.bms-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.bms-modal-header h2 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.bms-modal-header p {
+    margin-top: 4px;
+    color: var(--text-gray);
+    font-size: 11px;
+}
+
+.bms-modal-close {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: #64748b;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.bms-modal-close:hover {
+    background: #f4f8ff;
+}
+
+.bms-modal-body {
+    padding: 22px;
+    overflow-y: auto;
+}
+
+.bms-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 22px;
+    border-top: 1px solid var(--border);
+    background: #fafcff;
+}
+
+.bms-modal-form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    margin: 0;
+}
+
+.bms-modal-text {
+    margin-bottom: 16px;
+    color: #334155;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+
+/* ---------- Form fields ---------- */
+
+.bms-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.bms-form-grid.three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.bms-section-title {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    color: var(--primary-blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.bms-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bms-field.full {
+    grid-column: 1 / -1;
+}
+
+.bms-field label {
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bms-field label span {
+    color: #ef4444;
+}
+
+.bms-field input,
+.bms-field select,
+.bms-field textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s ease;
+}
+
+.bms-field input,
+.bms-field select {
+    height: 45px;
+    padding: 0 13px;
+}
+
+.bms-field textarea {
+    min-height: 84px;
+    padding: 12px 13px;
+    resize: vertical;
+}
+
+.bms-field input[type="file"] {
+    height: auto;
+    padding: 11px 13px;
+    cursor: pointer;
+}
+
+.bms-field input::placeholder,
+.bms-field textarea::placeholder {
+    color: #a0aec0;
+}
+
+.bms-field input:focus,
+.bms-field select:focus,
+.bms-field textarea:focus {
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(21, 94, 239, .08);
+}
+
+.bms-field input[readonly] {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+.bms-field small {
+    margin-top: 6px;
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+
+/* ---------- Buttons ---------- */
+
+.bms-btn {
+    min-height: 44px;
+    padding: 0 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.bms-btn.secondary {
+    border: 1px solid var(--border);
+    background: white;
+    color: #64748b;
+}
+
+.bms-btn.secondary:hover {
+    background: #f4f8ff;
+}
+
+.bms-btn.primary {
+    border: none;
+    background: linear-gradient(135deg, #2563eb, #155eef);
+    color: white;
+    box-shadow: 0 6px 15px rgba(21, 94, 239, .20);
+}
+
+.bms-btn.success {
+    border: none;
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white;
+    box-shadow: 0 6px 15px rgba(22, 163, 74, .20);
+}
+
+.bms-btn[disabled] {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.bms-btn[hidden],
+.bms-inline-form[hidden] {
+    display: none;
+}
+
+
+/* ---------- Searchable resident box ---------- */
+
+.bms-picker {
+    position: relative;
+}
+
+.bms-picker-results {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    max-height: 240px;
+    overflow-y: auto;
+    padding: 5px;
+    border: 1px solid #cbd8e8;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 12px 28px rgba(15, 39, 72, .16);
+}
+
+.bms-picker-results[hidden],
+.bms-picker-message[hidden] {
+    display: none;
+}
+
+.bms-picker-option {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    width: 100%;
+    padding: 9px 12px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #0f172a;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.bms-picker-option strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.bms-picker-option span {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.bms-picker-option:hover,
+.bms-picker-option:focus-visible,
+.bms-picker-option.active {
+    background: #eff6ff;
+    outline: none;
+}
+
+.bms-picker-empty {
+    padding: 12px;
+    color: #64748b;
+    font-size: 11px;
+}
+
+.bms-picker-message,
+.bms-field .bms-picker-message {
+    margin-top: 6px;
+    color: #b91c1c;
+    font-size: 11px;
+}
+
+
+/* ---------- Details dialog ---------- */
+
+.bms-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+    margin: 0;
+}
+
+.bms-detail {
+    min-width: 0;
+}
+
+.bms-detail.full {
+    grid-column: 1 / -1;
+}
+
+.bms-detail dt {
+    margin-bottom: 5px;
+    color: var(--text-gray);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.bms-detail dd {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.bms-detail dd.plain {
+    font-weight: 500;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 640px) {
+
+    .bms-modal-overlay {
+        padding: 12px;
+    }
+
+    .bms-modal {
+        max-height: calc(100vh - 24px);
+    }
+
+    .bms-form-grid,
+    .bms-form-grid.three,
+    .bms-detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bms-modal-body,
+    .bms-modal-header,
+    .bms-modal-footer {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .bms-modal-footer .bms-btn {
+        flex: 1;
+    }
+}
+
+
+/* ---------- Documents page extras ---------- */
+
+.file-icon.image {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.status-badge.archived {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.bms-modal.wide {
+    max-width: 860px;
+}
+
+.bms-preview {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.bms-preview[hidden] {
+    display: none;
+}
+
+.bms-preview iframe {
+    display: block;
+    width: 100%;
+    height: 380px;
+    border: 0;
+    border-radius: 6px;
+    background: white;
+}
+
+.bms-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 380px;
+    margin: 0 auto;
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.bms-inline-form {
+    display: inline-flex;
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+
+    /* Phones cannot show a PDF inside a page, the Open File button is used instead. */
+    .bms-preview.pdf-preview {
+        display: none;
+    }
+}
+
+.bms-field[hidden] {
+    display: none;
+}

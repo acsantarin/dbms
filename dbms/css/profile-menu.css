@@ -1,0 +1,145 @@
+/* Shared profile dropdown used by all Barangay Management System pages. */
+.bms-profile-menu {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    z-index: 1000;
+    color: inherit;
+    font-family: inherit;
+}
+.bms-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: min(320px, 42vw);
+    padding: 7px 9px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    list-style: none;
+    text-align: left;
+    font: inherit;
+    user-select: none;
+}
+.bms-profile-trigger::-webkit-details-marker { display: none; }
+.bms-profile-trigger::marker { content: ""; }
+.bms-profile-trigger:hover,
+.bms-profile-menu[open] > .bms-profile-trigger {
+    background: rgba(148, 163, 184, 0.13);
+    border-color: rgba(148, 163, 184, 0.22);
+}
+.bms-profile-avatar {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 13px;
+    font-weight: 800;
+}
+.bms-profile-copy {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.25;
+}
+.bms-profile-copy strong {
+    display: block;
+    max-width: 170px;
+    overflow: hidden;
+    color: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bms-profile-copy span {
+    display: block;
+    max-width: 170px;
+    overflow: hidden;
+    margin-top: 3px;
+    color: inherit;
+    font-size: 11px;
+    opacity: .75;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.bms-profile-arrow {
+    margin-left: 2px;
+    font-size: 9px;
+    transition: transform .18s ease;
+}
+.bms-profile-menu[open] > .bms-profile-trigger .bms-profile-arrow {
+    transform: rotate(180deg);
+}
+.bms-profile-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 99999;
+    width: 230px;
+    max-width: calc(100vw - 24px);
+    padding: 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    color: #0f172a;
+    box-shadow: 0 14px 34px rgba(15, 23, 42, .19);
+}
+.bms-profile-menu-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 11px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 5px;
+}
+.bms-profile-menu-identity strong {
+    color: #0f172a;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.bms-profile-menu-identity span {
+    color: #64748b;
+    font-size: 12px;
+}
+.bms-profile-dropdown a.bms-profile-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 11px;
+    border: 0;
+    border-radius: 8px;
+    color: #1e293b;
+    background: transparent;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.35;
+    text-decoration: none;
+    white-space: normal;
+}
+.bms-profile-dropdown a.bms-profile-menu-link:hover,
+.bms-profile-dropdown a.bms-profile-menu-link:focus-visible {
+    color: #17365d;
+    background: #eff6ff;
+    outline: none;
+}
+.bms-profile-dropdown a.bms-profile-menu-link span:first-child {
+    width: 18px;
+    flex: 0 0 18px;
+    text-align: center;
+}
+@media (max-width: 560px) {
+    .bms-profile-copy { display: none; }
+    .bms-profile-trigger { gap: 4px; padding: 5px; }
+    .bms-profile-avatar { width: 34px; height: 34px; min-width: 34px; }
+}

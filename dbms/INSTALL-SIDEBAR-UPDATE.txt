@@ -1,0 +1,16 @@
+BARANGAY DBMS - SIDEBAR NAVIGATION UPDATE
+
+IMPORTANT: Back up your current C:\xampp\htdocs\dbms folder before replacing files. This update does not require SQL changes.
+
+1. Extract this ZIP.
+2. Copy the included dbms folder contents into C:\xampp\htdocs\dbms, allowing the files to merge/replace.
+3. The main pages now share includes/sidebar.php so the links and active-page highlight stay consistent. My Account and User Management have a quick-navigation strip because their current layouts are standalone pages.
+4. Sign in and test direct links: Dashboard, Residents, Non-Residents, Households, Certificates, Documents, Reports, My Account, and (Administrator only) User Management. Test Logout.
+5. Test Add Resident draft saving again: enter fictional data, wait for the saved status, click Households directly, then return to Add Resident.
+
+NOTES
+- No database changes are required.
+- The sidebar uses the existing session role and CSRF token. User Management remains visible only to Administrators.
+- Activity Logs and Settings were removed from the sidebar because the supplied project currently links them to # (they are not implemented pages).
+- reports.php in the supplied project is empty; its link is retained, but the Reports page itself still needs to be implemented.
+- My Account and User Management use their existing standalone design with a quick-navigation strip rather than a sidebar, to avoid disrupting their current form layouts.

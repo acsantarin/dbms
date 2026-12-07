@@ -1,0 +1,312 @@
+/* ============================================================
+   BARANGAY MANAGEMENT SYSTEM
+   REPORTS PAGE CSS
+   Adds to dashboard.css (layout, cards and panels come from there).
+   Every class here starts with "report-" so it cannot affect other pages.
+   ============================================================ */
+
+.report-alert {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* ---------- Toolbar ---------- */
+
+.report-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.report-filter,
+.report-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.report-filter label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+
+.report-filter select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 13px;
+}
+
+.report-button {
+    display: inline-block;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--text-dark);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.report-button:hover {
+    background: var(--primary-light);
+}
+
+.report-button-primary {
+    border-color: var(--primary-blue);
+    background: var(--primary-blue);
+    color: white;
+}
+
+.report-button-primary:hover {
+    background: #0f4bd0;
+}
+
+.report-scope {
+    margin-bottom: 20px;
+    color: var(--text-gray);
+    font-size: 12px;
+}
+
+.report-scope strong {
+    color: var(--text-dark);
+}
+
+/* ---------- Panels ---------- */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.report-panel-body {
+    padding: 12px 20px 16px;
+}
+
+/* ---------- Bars ---------- */
+
+.report-bar-row {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr) 105px;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0;
+    font-size: 13px;
+}
+
+.report-bar-label {
+    color: var(--text-dark);
+    font-weight: 600;
+}
+
+.report-bar-track {
+    height: 10px;
+    border-radius: 99px;
+    background: #eef2f8;
+    overflow: hidden;
+}
+
+.report-bar-fill {
+    height: 100%;
+    min-width: 2px;
+    border-radius: 99px;
+    background: #3b82f6;
+}
+
+.report-bar-fill.report-fill-pink   { background: #f472b6; }
+.report-bar-fill.report-fill-green  { background: #34d399; }
+.report-bar-fill.report-fill-purple { background: #a78bfa; }
+.report-bar-fill.report-fill-orange { background: #fb923c; }
+
+.report-bar-value {
+    text-align: right;
+    font-weight: 700;
+}
+
+.report-bar-value small {
+    color: var(--text-gray);
+    font-weight: 500;
+}
+
+/* Longer labels (certificate types, purposes) get a wider label column. */
+
+.report-panel-body.wide-labels .report-bar-row {
+    grid-template-columns: 190px minmax(0, 1fr) 105px;
+}
+
+/* Facts that follow a set of bars. */
+
+.report-bar-row + .report-facts {
+    margin-top: 12px;
+    padding-top: 4px;
+    border-top: 1px solid var(--border);
+}
+
+/* ---------- Household facts ---------- */
+
+.report-facts {
+    margin: 0;
+}
+
+.report-facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.report-facts > div:last-child {
+    border-bottom: 0;
+}
+
+.report-facts dt {
+    color: var(--text-gray);
+}
+
+.report-facts dd {
+    margin: 0;
+    font-weight: 700;
+    text-align: right;
+}
+
+/* ---------- Table ---------- */
+
+.report-table-panel {
+    margin-bottom: 18px;
+}
+
+.report-table-wrap {
+    overflow-x: auto;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--border);
+    text-align: right;
+    white-space: nowrap;
+}
+
+.report-table th:first-child,
+.report-table td:first-child {
+    text-align: left;
+}
+
+.report-table thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 700;
+}
+
+.report-table tfoot th {
+    border-bottom: 0;
+    background: #f8fafc;
+    font-weight: 800;
+}
+
+.report-footnote {
+    color: var(--text-gray);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+    .report-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .report-bar-row,
+    .report-panel-body.wide-labels .report-bar-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 12px;
+    }
+
+    .report-bar-track {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .report-toolbar,
+    .report-filter,
+    .report-actions {
+        align-items: stretch;
+    }
+
+    .report-filter select {
+        flex: 1;
+    }
+}
+
+/* ---------- Print: only the report itself ---------- */
+
+@media print {
+    .sidebar,
+    .top-header,
+    .main-footer,
+    .report-toolbar,
+    .menu-button {
+        display: none !important;
+    }
+
+    .main-content {
+        width: 100% !important;
+        margin-left: 0 !important;
+    }
+
+    body {
+        background: white;
+    }
+
+    .content-area {
+        padding: 0;
+    }
+
+    .dashboard-panel,
+    .summary-card {
+        break-inside: avoid;
+    }
+
+    .report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .summary-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .report-bar-fill,
+    .summary-card {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
